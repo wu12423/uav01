@@ -1,0 +1,10 @@
+model_path: 06_resources/models/yolo26n.pt
+source: 06_resources/samples/input.jpg
+image_size: 640
+device: cpu
+confidence: 0.25
+target_class: person
+target_error_threshold: 0.2
+log_path: 06_resources/results/baseline/detections.csv
+annotated_output_dir: 06_resources/results/baseline/annotated
+save_annotated: false
