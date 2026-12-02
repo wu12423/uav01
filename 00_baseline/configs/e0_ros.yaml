@@ -1,0 +1,15 @@
+# E0 ROS1 synchronous baseline.  All paths are relative to the project root.
+video: 06_resources/samples/baseline_video.mp4
+model: 10_thirdparty/ultralytics/yolo26n.pt
+output_dir: 06_resources/results/research1/E0_baseline
+fps: 15
+duration: 20
+loop_video: true
+queue: 1
+image_size: 320
+confidence: 0.25
+device: cpu
+target_class: person
+threshold: 0.2
+perception_mode: legacy_sync
+scheduler_capacity: 1

@@ -1,10 +1,9 @@
-model_path: 06_resources/models/yolo26n.pt
-source: 06_resources/samples/input.jpg
-image_size: 640
+model_path: 10_thirdparty/ultralytics/yolo26n.pt
+source: 06_resources/samples/baseline_video.mp4
+image_size: 320
 device: cpu
 confidence: 0.25
 target_class: person
 target_error_threshold: 0.2
-log_path: 06_resources/results/baseline/detections.csv
-annotated_output_dir: 06_resources/results/baseline/annotated
+output_dir: 06_resources/results/research1/E0_baseline/pure_python
 save_annotated: false

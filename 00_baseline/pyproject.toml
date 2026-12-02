@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uav01-baseline"
+version = "0.1.0"
+description = "UAV01 baseline perception and rule-decision primitives"
+requires-python = ">=3.8"
+
+[project.optional-dependencies]
+# The core data classes and rule policy use only the standard library.  Keep
+# model inference optional so offline scheduler tests do not install PyTorch.
+inference = ["ultralytics"]
+
+[tool.setuptools]
+packages = ["uav01_baseline"]
+package-dir = {uav01_baseline = "."}
+
+[tool.setuptools.package-data]
+uav01_baseline = ["configs/*.yaml"]

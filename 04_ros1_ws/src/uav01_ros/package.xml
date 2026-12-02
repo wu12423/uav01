@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>uav01_ros</name>
+  <version>0.1.0</version>
+  <description>ROS1 runtime adapters and nodes for UAV01.</description>
+  <maintainer email="wu.zengrui@uav01.local">Wu Zengrui</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>rospy</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>cv_bridge</depend>
+  <export/>
+</package>

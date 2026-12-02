@@ -1,1 +1,0 @@
-"""Shared baseline data structures."""

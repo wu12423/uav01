@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uav01-collaboration"
+version = "0.1.0"
+description = "UAV01 collaboration scheduling and discrete-event simulation"
+requires-python = ">=3.8"
+
+[tool.setuptools]
+packages = ["uav01_collaboration"]
+package-dir = {uav01_collaboration = "."}
+
+[tool.setuptools.package-data]
+uav01_collaboration = ["configs/*.yaml"]

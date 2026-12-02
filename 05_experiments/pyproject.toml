@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uav01-experiments"
+version = "0.1.0"
+description = "UAV01 experiment execution, measurement, and analysis"
+requires-python = ">=3.8"
+
+[project.optional-dependencies]
+# E3's simulator is standard-library based.  Install these extras only for
+# online video/ROS runs or for plotting historical and new experiment output.
+online = ["opencv-python", "PyYAML"]
+analysis = ["matplotlib"]
+
+[tool.setuptools]
+packages = [
+    "uav01_experiments",
+    "uav01_experiments.common",
+    "uav01_experiments.research1",
+    "uav01_experiments.research1.analysis",
+    "uav01_experiments.research1.experiments",
+    "uav01_experiments.research1.experiments.E0_5_capacity",
+    "uav01_experiments.research1.experiments.E0_baseline",
+    "uav01_experiments.research1.experiments.E1_bounded_fifo",
+    "uav01_experiments.research1.experiments.E1_bounded_fifo.analysis",
+    "uav01_experiments.research1.experiments.E1_fifo",
+    "uav01_experiments.research1.experiments.E1_fifo.analysis",
+    "uav01_experiments.research1.experiments.E2_latest_only",
+    "uav01_experiments.research1.experiments.E2_latest_only.analysis",
+    "uav01_experiments.research1.experiments.E3_deadline",
+    "uav01_experiments.research1.experiments.E3_deadline.D1_1_calibration",
+    "uav01_experiments.research1.experiments.E3_deadline.D1_2_1_audit",
+    "uav01_experiments.research1.experiments.E3_deadline.D1_2_simulation",
+    "uav01_experiments.research1.experiments.E3_deadline.analysis",
+    "uav01_experiments.research1.experiments.E3_deadline.common",
+    "uav01_experiments.research1.experiments.E3_deadline.configs",
+    "uav01_experiments.research1.runners",
+    "uav01_experiments.research2",
+    "uav01_experiments.research3",
+]
+package-dir = {uav01_experiments = "."}

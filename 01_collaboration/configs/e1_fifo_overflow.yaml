@@ -1,0 +1,21 @@
+# E1-A: FIFO full-queue protection verification.
+# All paths are relative to the project root.
+video: 06_resources/samples/baseline_video.mp4
+model: 10_thirdparty/ultralytics/yolo26n.pt
+fps: 105
+duration: 30
+loop_video: true
+image_size: 320
+confidence: 0.25
+device: cpu
+target_class: person
+threshold: 0.2
+image_pub_queue: 1
+image_sub_queue: 1
+detection_pub_queue: 1
+decision_sub_queue: 10
+decision_pub_queue: 1
+resource_interval: 0.5
+perception_mode: fifo_worker
+scheduler_capacity: 4
+continue_on_scheduler_overflow: false

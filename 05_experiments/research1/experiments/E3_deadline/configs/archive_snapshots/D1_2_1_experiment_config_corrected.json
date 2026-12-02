@@ -1,0 +1,90 @@
+{
+  "study": "Research 1 E3-D1.2",
+  "simulator": "single-worker non-preemptive virtual-time discrete-event simulation",
+  "time_unit": "virtual milliseconds from each input trace origin",
+  "activity_window_ms": 30000,
+  "loads_fps": [
+    105,
+    120
+  ],
+  "replicates": [
+    1,
+    2,
+    3
+  ],
+  "deadline_budgets_ms": [
+    50,
+    75,
+    100,
+    150,
+    250,
+    500,
+    1000
+  ],
+  "deadline_main_basis": "e2e (source replay injection + D)",
+  "deadline_ablation_basis": "scheduler arrival + D",
+  "policies": [
+    {
+      "name": "fifo_k1",
+      "waiting_capacity": 1,
+      "overflow": "reject_new"
+    },
+    {
+      "name": "fifo_k4",
+      "waiting_capacity": 4,
+      "overflow": "reject_new"
+    },
+    {
+      "name": "fifo_k16",
+      "waiting_capacity": 16,
+      "overflow": "reject_new"
+    },
+    {
+      "name": "fifo_k512",
+      "waiting_capacity": 512,
+      "overflow": "reject_new"
+    },
+    {
+      "name": "latest_only",
+      "waiting_capacity": 1,
+      "overflow": "supersede_old_waiter"
+    },
+    {
+      "name": "deadline_aware_fifo",
+      "waiting_capacity": 4,
+      "admission": "predicted_finish_feasibility",
+      "start_check": true
+    }
+  ],
+  "estimator_main": {
+    "method": "rolling_p90",
+    "window": 50,
+    "calibration": "E3-D1.1 service_run_1",
+    "update": "completed tasks only"
+  },
+  "estimator_control": "Fixed Mean on Deadline-aware FIFO K=4 for all seven Deadline values in the default full matrix; H-fixed, service multiplier 1.0",
+  "handoff": {
+    "h0_ms": 0,
+    "h_fixed_p90_ms": {
+      "105": 25.459,
+      "120": 25.685
+    }
+  },
+  "actual_service_multiplier": [
+    1.0,
+    1.1,
+    1.2
+  ],
+  "service_multiplier_note": "1.1 and 1.2 are hypothetical sensitivity stress multipliers, not measured conditions",
+  "105_fps_trace_type": "three complete observed task service traces from E1-A.2",
+  "120_fps_trace_type": "three deterministic source-frame-conditioned bootstrap task traces from 9502 observed completed E1-A.2 service samples; synthetic, not per-task measured",
+  "random_seeds": {
+    "120fps_r1": 120001,
+    "120fps_r2": 120002,
+    "120fps_r3": 120003
+  },
+  "same_trace_comparison": true,
+  "ros_online_scheduler_modified": false,
+  "yolo_detector_modified": false,
+  "rule_policy_modified": false
+}
